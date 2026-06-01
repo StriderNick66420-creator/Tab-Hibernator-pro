@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tab Hibernator Pro — Settings</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      background: #f8f8f8;
+      color: #1a1a1a;
+      padding: 40px 0 80px;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .page-title { font-size: 22px; font-weight: 700; }
+    .page-sub { font-size: 13px; color: #888; margin-top: 2px; }
+
+    .card {
+      background: #fff;
+      border: 1px solid #ebebeb;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #888;
+      margin-bottom: 16px;
+    }
+
+    .field { margin-bottom: 16px; }
+    .field:last-child { margin-bottom: 0; }
+
+    .field-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #222;
+      margin-bottom: 6px;
+    }
+
+    .field-hint {
+      font-size: 12px;
+      color: #999;
+      margin-top: 4px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: #1D9E75;
+    }
+
+    .range-val {
+      font-size: 14px;
+      font-weight: 600;
+      min-width: 54px;
+      text-align: right;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toggle {
+      position: relative;
+      width: 40px;
+      height: 22px;
+    }
+
+    .toggle input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #ccc;
+      border-radius: 22px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .slider:before {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      left: 3px;
+      top: 3px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.2s;
+    }
+
+    input:checked + .slider { background: #1D9E75; }
+    input:checked + .slider:before { transform: translateX(18px); }
+
+    .whitelist-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input[type="text"]:focus { border-color: #1D9E75; }
+
+    .btn {
+      padding: 8px 16px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 8px;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      color: #333;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn:hover { background: #f5f5f5; }
+
+    .btn-primary {
+      background: #1D9E75;
+      border-color: #1D9E75;
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: #178a64; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f0faf6;
+      border: 1px solid #c3e6d8;
+      color: #0F6E56;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .tag-remove { cursor: pointer; color: #999; font-size: 15px; line-height: 1; }
+    .tag-remove:hover { color: #e53935; }
+
+    .pro-card {
+      background: linear-gradient(135deg, #f0faf6 0%, #e8f5f0 100%);
+      border-color: #b8e0d0;
+    }
+
+    .license-input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .license-input-row input {
+      font-family: monospace;
+      letter-spacing: 1px;
+    }
+
+    .license-status {
+      font-size: 12px;
+      min-height: 16px;
+    }
+
+    .status-success { color: #1D9E75; }
+    .status-error { color: #e53935; }
+
+    .pro-active {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: #1D9E75;
+      font-size: 15px;
+    }
+
+    .pro-active.visible { display: flex; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: #f8f8f8;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-num { font-size: 24px; font-weight: 700; color: #1D9E75; }
+    .stat-label { font-size: 11px; color: #999; text-transform: uppercase; letter-spacing: 0.4px; margin-top: 2px; }
+
+    .save-bar {
+      position: sticky;
+      bottom: 0;
+      background: #fff;
+      border-top: 1px solid #ebebeb;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .save-msg { font-size: 13px; color: #1D9E75; min-height: 18px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="page-header">
+      <div>
+        <div class="page-title">Tab Hibernator Pro</div>
+        <div class="page-sub">Settings</div>
+      </div>
+    </div>
+
+    <div class="card" id="stats-card">
+      <div class="card-title">Session stats</div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-num" id="s-hibernated">—</div>
+          <div class="stat-label">Hibernated</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="s-active">—</div>
+          <div class="stat-label">Active</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="s-total">—</div>
+          <div class="stat-label">Total tabs</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Hibernation</div>
+
+      <div class="field">
+        <div class="toggle-row">
+          <div>
+            <div class="field-label">Enable auto-hibernation</div>
+            <div class="field-hint">Automatically suspend idle tabs in the background</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="enabled" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">Hibernate tabs idle for</div>
+        <div class="row" style="margin-top:8px">
+          <input type="range" id="idle-minutes" min="5" max="120" step="5" value="20" />
+          <span class="range-val" id="idle-val">20 min</span>
+        </div>
+        <div class="field-hint">Tabs not visited within this time will be suspended</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Whitelist — never hibernate these</div>
+      <div class="field">
+        <div class="whitelist-row">
+          <input type="text" id="wl-input" placeholder="e.g. gmail.com, notion.so" />
+          <button class="btn btn-primary" id="wl-add">Add</button>
+        </div>
+        <div class="tags" id="wl-tags"></div>
+        <div class="field-hint" style="margin-top:8px">Partial matches work — "google" will match all Google domains</div>
+      </div>
+    </div>
+
+    <div class="card pro-card">
+      <div class="card-title">Pro license</div>
+      <div id="pro-active-view" class="pro-active">
+        <span>Pro is active</span>
+        <span style="font-size:12px;font-weight:400;color:#0F6E56" id="pro-key-display"></span>
+      </div>
+      <div id="pro-activate-view">
+        <div class="field-label" style="margin-bottom:8px">Enter your license key</div>
+        <div class="license-input-row">
+          <input type="text" id="license-key" placeholder="THP-XXXX-XXXX-XXXX" maxlength="19" />
+          <button class="btn btn-primary" id="activate-btn">Activate</button>
+        </div>
+        <div class="license-status" id="license-status"></div>
+        <div style="margin-top:10px;font-size:12px;color:#666">
+          Don't have a key?
+          <a href="https://gumroad.com/l/tab-hibernator-pro" target="_blank" style="color:#1D9E75;">Get Tab Hibernator Pro — $9 one-time →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="save-bar">
+    <span class="save-msg" id="save-msg"></span>
+    <button class="btn btn-primary" id="save-btn">Save settings</button>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
