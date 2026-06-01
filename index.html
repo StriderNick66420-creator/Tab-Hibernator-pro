@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tab Hibernator Pro — Save RAM, Speed Up Chrome & Brave</title>
+  <meta name="description" content="Automatically hibernates idle tabs to save RAM and keep your browser fast. Free for 10 tabs. Unlock unlimited for $9 — one time, no subscription." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green: #1D9E75;
+      --green-dark: #0f6e52;
+      --green-light: #e6f7f1;
+      --green-glow: rgba(29,158,117,0.15);
+      --black: #0d0d0d;
+      --gray-1: #1a1a1a;
+      --gray-2: #2e2e2e;
+      --gray-3: #555;
+      --gray-4: #888;
+      --gray-5: #bbb;
+      --white: #ffffff;
+      --off-white: #f7f7f5;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      backdrop-filter: blur(16px);
+      background: rgba(13,13,13,0.7);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.3px;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .nav-icon {
+      width: 28px; height: 28px;
+      background: var(--green);
+      border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      color: var(--gray-5);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-cta {
+      background: var(--green) !important;
+      color: var(--white) !important;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 13px !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--green-dark) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 0%, rgba(29,158,117,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 30% at 80% 80%, rgba(29,158,117,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 0%, transparent 80%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(29,158,117,0.12);
+      border: 1px solid rgba(29,158,117,0.3);
+      color: #4ecda4;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 28px;
+      letter-spacing: 0.3px;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(42px, 7vw, 80px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--green);
+    }
+
+    .hero-sub {
+      font-size: clamp(15px, 2vw, 18px);
+      color: var(--gray-4);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+      font-weight: 300;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 14px 28px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      border: none; cursor: pointer;
+    }
+
+    .btn-primary:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--gray-5);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 400;
+      padding: 14px 28px;
+      border-radius: 10px;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.12);
+      transition: border-color 0.2s, color 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.3); color: var(--white); }
+
+    .hero-note {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--gray-3);
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+
+    /* ── STATS ── */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      margin: 0 0 100px;
+    }
+
+    .stat {
+      flex: 1;
+      max-width: 200px;
+      text-align: center;
+      padding: 32px 24px;
+      border-right: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .stat:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--green);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label { font-size: 12px; color: var(--gray-4); text-transform: uppercase; letter-spacing: 0.6px; }
+
+    /* ── SECTIONS ── */
+    section { padding: 80px 24px; max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--green);
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 700;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 16px;
+      color: var(--gray-4);
+      max-width: 480px;
+      line-height: 1.7;
+      font-weight: 300;
+      margin-bottom: 52px;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .how-step {
+      background: var(--gray-1);
+      padding: 32px 28px;
+      transition: background 0.2s;
+    }
+
+    .how-step:hover { background: var(--gray-2); }
+
+    .how-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+
+    .how-icon {
+      width: 44px; height: 44px;
+      background: var(--green-glow);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+      font-size: 22px;
+    }
+
+    .how-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .how-desc { font-size: 13px; color: var(--gray-4); line-height: 1.6; }
+
+    /* ── FEATURES ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: var(--gray-1);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 14px;
+      padding: 28px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .feature-card:hover { border-color: rgba(29,158,117,0.3); transform: translateY(-2px); }
+
+    .feature-icon {
+      width: 40px; height: 40px;
+      background: var(--green-glow);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+
+    .feature-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .feature-desc { font-size: 13px; color: var(--gray-4); line-height: 1.6; }
+
+    /* ── PRICING ── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      max-width: 700px;
+    }
+
+    .price-card {
+      background: var(--gray-1);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 32px 28px;
+    }
+
+    .price-card.featured {
+      border-color: var(--green);
+      background: linear-gradient(135deg, rgba(29,158,117,0.08) 0%, var(--gray-1) 100%);
+      position: relative;
+    }
+
+    .featured-tag {
+      position: absolute;
+      top: -11px; left: 24px;
+      background: var(--green);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.3px;
+    }
+
+    .price-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gray-4);
+      margin-bottom: 12px;
+    }
+
+    .price-amount {
+      font-family: 'Syne', sans-serif;
+      font-size: 44px;
+      font-weight: 800;
+      letter-spacing: -2px;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .price-period { font-size: 13px; color: var(--gray-4); margin-bottom: 24px; }
+
+    .price-features { list-style: none; margin-bottom: 28px; }
+
+    .price-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--gray-5);
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .price-features li:last-child { border-bottom: none; }
+
+    .check { color: var(--green); font-size: 15px; font-weight: 700; }
+    .cross { color: var(--gray-3); font-size: 15px; }
+
+    /* ── FAQ ── */
+    .faq { max-width: 680px; }
+
+    .faq-item {
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      padding: 20px 0;
+      cursor: pointer;
+    }
+
+    .faq-q {
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .faq-toggle { color: var(--green); font-size: 20px; line-height: 1; flex-shrink: 0; transition: transform 0.2s; }
+    .faq-item.open .faq-toggle { transform: rotate(45deg); }
+
+    .faq-a {
+      font-size: 14px;
+      color: var(--gray-4);
+      line-height: 1.7;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding-top 0.3s ease;
+    }
+
+    .faq-item.open .faq-a { max-height: 200px; padding-top: 12px; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 40px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--gray-5);
+    }
+
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font-size: 13px; color: var(--gray-3); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--white); }
+
+    .footer-copy { font-size: 12px; color: var(--gray-3); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      .stats { flex-wrap: wrap; }
+      footer { padding: 32px 20px; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-icon">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M3 5h10M3 8h6M3 11h4" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="12" cy="10" r="2.5" fill="white" opacity="0.9"/>
+        <path d="M12 9v1.2l.8.4" stroke="#1D9E75" stroke-width="0.8" stroke-linecap="round"/>
+      </svg>
+    </div>
+    Tab Hibernator Pro
+  </a>
+  <ul class="nav-links">
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="https://gumroad.com/l/tab-hibernator-pro" target="_blank" class="nav-cta">Get Pro — $9</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-badge">
+    <span class="hero-badge-dot"></span>
+    Works on Chrome &amp; Brave
+  </div>
+
+  <h1>Your browser has<br/>a <em>RAM problem.</em></h1>
+
+  <p class="hero-sub">
+    Tab Hibernator Pro automatically suspends idle tabs in the background — freeing gigabytes of memory without closing anything. Click a tab, it wakes up instantly.
+  </p>
+
+  <div class="hero-actions">
+    <a href="https://github.com/yourusername/tab-hibernator-pro/releases" target="_blank" class="btn-primary">
+      ↓ Free Install
+    </a>
+    <a href="https://gumroad.com/l/tab-hibernator-pro" target="_blank" class="btn-ghost">
+      Unlock Pro — $9 →
+    </a>
+  </div>
+
+  <p class="hero-note">Free for up to 10 tabs &nbsp;·&nbsp; No subscription &nbsp;·&nbsp; No tracking</p>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">~2GB</div>
+    <div class="stat-label">RAM saved per session</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">$9</div>
+    <div class="stat-label">One-time, no subscription</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">MV3</div>
+    <div class="stat-label">Built on Manifest V3</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">0</div>
+    <div class="stat-label">Data collected</div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="reveal">
+    <div class="section-label">How it works</div>
+    <h2>Set it. Forget it.<br/>Watch Chrome fly.</h2>
+    <p class="section-sub">Three steps from install to a faster browser.</p>
+  </div>
+  <div class="steps reveal">
+    <div class="how-step">
+      <div class="how-num">Step 01</div>
+      <div class="how-icon">⚡</div>
+      <div class="how-title">Install the extension</div>
+      <div class="how-desc">Download from GitHub or the Chrome Web Store. No account needed, no sign-up.</div>
+    </div>
+    <div class="how-step">
+      <div class="how-num">Step 02</div>
+      <div class="how-icon">⏱</div>
+      <div class="how-title">Set your idle time</div>
+      <div class="how-desc">Choose how long a tab sits untouched before it hibernates. Anywhere from 5 to 120 minutes.</div>
+    </div>
+    <div class="how-step">
+      <div class="how-num">Step 03</div>
+      <div class="how-icon">🧠</div>
+      <div class="how-title">Tabs hibernate silently</div>
+      <div class="how-desc">Idle tabs are suspended in the background. Your tab bar stays intact — click any tab to wake it instantly.</div>
+    </div>
+    <div class="how-step">
+      <div class="how-num">Step 04</div>
+      <div class="how-icon">🛡</div>
+      <div class="how-title">Whitelist what matters</div>
+      <div class="how-desc">Add Gmail, Notion, or anything else to your whitelist — those tabs are never touched.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="reveal">
+    <div class="section-label">Features</div>
+    <h2>Everything you need.<br/>Nothing you don't.</h2>
+    <p class="section-sub">Built to be lightweight, private, and brutally effective.</p>
+  </div>
+  <div class="features-grid reveal">
+    <div class="feature-card">
+      <div class="feature-icon">💤</div>
+      <div class="feature-title">Auto-hibernation</div>
+      <div class="feature-desc">Tabs idle past your threshold are automatically discarded using Chrome's official discard API — not hacked together.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <div class="feature-title">Instant restore</div>
+      <div class="feature-desc">Click any hibernated tab and it reloads exactly where you left it. No lost state, no friction.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔒</div>
+      <div class="feature-title">Smart protection</div>
+      <div class="feature-desc">Pinned tabs, tabs playing audio, and your whitelisted domains are never hibernated. Ever.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📋</div>
+      <div class="feature-title">Domain whitelist</div>
+      <div class="feature-desc">Add any domain to your permanent safe list. Partial matches work — "google" covers all of Google.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔢</div>
+      <div class="feature-title">Live badge count</div>
+      <div class="feature-desc">The toolbar icon shows exactly how many tabs are currently hibernated. Satisfying to watch go up.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🚫</div>
+      <div class="feature-title">Zero tracking</div>
+      <div class="feature-desc">No analytics, no remote servers, no accounts. Settings live in your Chrome profile. That's it.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="reveal">
+    <div class="section-label">Pricing</div>
+    <h2>Simple pricing.<br/>No tricks.</h2>
+    <p class="section-sub">Try it free. Pay once if you love it.</p>
+  </div>
+  <div class="pricing-grid reveal">
+    <div class="price-card">
+      <div class="price-name">Free</div>
+      <div class="price-amount">$0</div>
+      <div class="price-period">forever</div>
+      <ul class="price-features">
+        <li><span class="check">✓</span> Auto-hibernation</li>
+        <li><span class="check">✓</span> Hibernate up to 10 tabs</li>
+        <li><span class="check">✓</span> Domain whitelist</li>
+        <li><span class="check">✓</span> Hibernate now button</li>
+        <li><span class="cross">✕</span> <span style="color:var(--gray-3)">Unlimited tabs</span></li>
+        <li><span class="cross">✕</span> <span style="color:var(--gray-3)">Advanced settings</span></li>
+      </ul>
+      <a href="https://github.com/yourusername/tab-hibernator-pro/releases" target="_blank" class="btn-ghost" style="display:block;text-align:center;font-size:14px;">
+        Free install →
+      </a>
+    </div>
+    <div class="price-card featured">
+      <div class="featured-tag">Most popular</div>
+      <div class="price-name">Pro</div>
+      <div class="price-amount">$9</div>
+      <div class="price-period">one-time · no subscription · ever</div>
+      <ul class="price-features">
+        <li><span class="check">✓</span> Everything in Free</li>
+        <li><span class="check">✓</span> <strong>Unlimited tab hibernation</strong></li>
+        <li><span class="check">✓</span> Advanced settings page</li>
+        <li><span class="check">✓</span> Session stats dashboard</li>
+        <li><span class="check">✓</span> All future updates</li>
+        <li><span class="check">✓</span> Email support</li>
+      </ul>
+      <a href="https://gumroad.com/l/tab-hibernator-pro" target="_blank" class="btn-primary" style="display:block;text-align:center;font-size:14px;">
+        Get Pro for $9 →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="reveal">
+    <div class="section-label">FAQ</div>
+    <h2>Questions?</h2>
+  </div>
+  <div class="faq reveal">
+    <div class="faq-item">
+      <div class="faq-q">Does this close my tabs? <span class="faq-toggle">+</span></div>
+      <div class="faq-a">No. Hibernated tabs are "discarded" — they sit in your tab bar exactly as before, they just don't consume RAM. Click any hibernated tab and it reloads instantly.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Does it work on Brave? <span class="faq-toggle">+</span></div>
+      <div class="faq-a">Yes. Brave uses the same extension engine as Chrome (Chromium). Tab Hibernator Pro installs and runs identically on both browsers.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Is there really no subscription? <span class="faq-toggle">+</span></div>
+      <div class="faq-a">Really. $9 once, yours forever. All future updates included. We think subscriptions for simple utility tools are annoying, so we don't do it.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What data does it collect? <span class="faq-toggle">+</span></div>
+      <div class="faq-a">None. Zero. Tab Hibernator Pro runs entirely locally. Your settings are stored in Chrome's built-in sync storage. No external servers, no analytics, no tracking.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Why should I trust this extension? <span class="faq-toggle">+</span></div>
+      <div class="faq-a">The source code is available on GitHub — you can read every line before installing. We only request three permissions (tabs, storage, alarms) and explain exactly why each is needed.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">My license key isn't working. <span class="faq-toggle">+</span></div>
+      <div class="faq-a">Make sure you're entering the full key including dashes (format: THP-XXXX-XXXX-XXXX). If it still doesn't work, email us and we'll fix it within 24 hours.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Tab Hibernator Pro</div>
+  <div class="footer-links">
+    <a href="https://github.com/yourusername/tab-hibernator-pro" target="_blank">GitHub</a>
+    <a href="https://gumroad.com/l/tab-hibernator-pro" target="_blank">Buy Pro</a>
+    <a href="mailto:support@youremail.com">Support</a>
+  </div>
+  <div class="footer-copy">Built with ♥ · No tracking · No subscription</div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+
+</body>
+</html>
